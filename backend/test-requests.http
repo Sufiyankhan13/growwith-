@@ -1,0 +1,177 @@
+# GrowWith Backend API Test Requests
+# Use with REST Client extension in VS Code or similar tools
+
+@baseUrl = http://localhost:3000/api/v1
+@authToken = {{auth_response.response.body.data.accessToken}}
+
+### Health Check
+GET http://localhost:3000/health
+
+### API Info
+GET {{baseUrl}}/
+
+### Register New User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePassword123!",
+  "firstName": "John",
+  "lastName": "Doe",
+  "userType": "job_seeker",
+  "terms": true
+}
+
+### Login User
+# @name auth_response
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePassword123!"
+}
+
+### Get Current User Profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{authToken}}
+
+### Register Expert
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "expert@example.com",
+  "password": "ExpertPassword123!",
+  "firstName": "Jane",
+  "lastName": "Expert",
+  "userType": "expert",
+  "terms": true
+}
+
+### Register Recruiter
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "recruiter@example.com",
+  "password": "RecruiterPassword123!",
+  "firstName": "Bob",
+  "lastName": "Recruiter",
+  "userType": "recruiter",
+  "terms": true
+}
+
+### Search Users
+GET {{baseUrl}}/users/search?query=john&limit=10
+Authorization: Bearer {{authToken}}
+
+### Get User by ID (replace with actual user ID)
+GET {{baseUrl}}/users/01234567-89ab-cdef-0123-456789abcdef
+Authorization: Bearer {{authToken}}
+
+### Update User Profile
+PUT {{baseUrl}}/users/01234567-89ab-cdef-0123-456789abcdef/profile
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "headline": "Full Stack Developer",
+  "summary": "Passionate developer with 5+ years of experience",
+  "location": {
+    "city": "San Francisco",
+    "state": "CA",
+    "country": "USA"
+  }
+}
+
+### Search Jobs (Public)
+GET {{baseUrl}}/jobs?query=developer&location=San Francisco&limit=10
+
+### Get Job by ID (Public)
+GET {{baseUrl}}/jobs/01234567-89ab-cdef-0123-456789abcdef
+
+### Create Job (Recruiter only)
+POST {{baseUrl}}/jobs
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Senior Full Stack Developer",
+  "description": "We are looking for an experienced full stack developer to join our team...",
+  "companyId": "01234567-89ab-cdef-0123-456789abcdef",
+  "employmentType": "full_time",
+  "remoteType": "hybrid",
+  "experienceLevel": "senior",
+  "location": {
+    "city": "San Francisco",
+    "state": "CA",
+    "country": "USA"
+  },
+  "salaryMin": 120000,
+  "salaryMax": 180000,
+  "requiredSkills": ["javascript", "react", "node"],
+  "benefits": ["Health Insurance", "401k", "Remote Work"]
+}
+
+### Apply to Job
+POST {{baseUrl}}/jobs/01234567-89ab-cdef-0123-456789abcdef/apply
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "coverLetter": "I am very interested in this position because...",
+  "resumeUrl": "https://example.com/resume.pdf"
+}
+
+### Save Job
+POST {{baseUrl}}/jobs/01234567-89ab-cdef-0123-456789abcdef/save
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "folder": "frontend-jobs",
+  "notes": "Great company culture"
+}
+
+### Refresh Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "your-refresh-token-here"
+}
+
+### Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{authToken}}
+
+### Forgot Password
+POST {{baseUrl}}/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com"
+}
+
+### Change Password
+POST {{baseUrl}}/auth/change-password
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "SecurePassword123!",
+  "newPassword": "NewSecurePassword123!"
+}
+
+### GraphQL Health Check
+POST http://localhost:3000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ hello version }"
+}
+
+### Metrics (Prometheus)
+GET http://localhost:3000/metrics
